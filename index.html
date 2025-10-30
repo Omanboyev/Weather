@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ob-havo Ilovasi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        header {
+            background: linear-gradient(135deg, #4a6cf7, #6a11cb);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        .search-container {
+            padding: 30px;
+            display: flex;
+            gap: 15px;
+            position: relative;
+        }
+
+        #city-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        #city-input:focus {
+            border-color: #4a6cf7;
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.3);
+        }
+
+        #search-btn {
+            background: linear-gradient(135deg, #4a6cf7, #6a11cb);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #search-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .weather-display {
+            padding: 0 30px 30px;
+        }
+
+        .current-weather {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            text-align: center;
+            animation: slideUp 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .current-weather::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(135deg, #4a6cf7, #6a11cb);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .city-name {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #4a6cf7;
+        }
+
+        .date {
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+        .weather-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 4rem;
+            color: #4a6cf7;
+        }
+
+        .temperature {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .temperature-unit {
+            font-size: 2rem;
+            margin-top: 10px;
+        }
+
+        .description {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #4a6cf7;
+            text-transform: capitalize;
+        }
+
+        .weather-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .detail {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .detail:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .detail i {
+            font-size: 1.5rem;
+            color: #4a6cf7;
+            margin-bottom: 10px;
+        }
+
+        .detail-label {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .forecast {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .forecast-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #4a6cf7;
+            text-align: center;
+            grid-column: 1 / -1;
+        }
+
+        .forecast-day {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .forecast-day:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .forecast-date {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #4a6cf7;
+        }
+
+        .forecast-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            color: #4a6cf7;
+        }
+
+        .forecast-temp {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .forecast-desc {
+            font-size: 0.9rem;
+            color: #777;
+            margin-top: 5px;
+        }
+
+        .error-message {
+            background: #ff6b6b;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 30px;
+            display: none;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+
+        .demo-notice {
+            background: #ffeaa7;
+            color: #e17055;
+            padding: 10px;
+            text-align: center;
+            border-radius: 5px;
+            margin: 0 30px 20px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .search-container {
+                flex-direction: column;
+            }
+            
+            .weather-details {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .temperature {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Ob-havo Ilovasi</h1>
+            <p class="tagline">Har qanday shahar ob-havosini tekshiring</p>
+        </header>
+        
+        <div class="demo-notice">
+            <i class="fas fa-info-circle"></i> Bu demo versiya, tasodifiy ob-havo ma'lumotlarini ko'rsatadi
+        </div>
+        
+        <div class="search-container">
+            <input type="text" id="city-input" placeholder="Shahar nomini kiriting...">
+            <button id="search-btn">
+                <i class="fas fa-search"></i> Qidirish
+            </button>
+        </div>
+        
+        <div class="error-message" id="error-message"></div>
+        
+        <div class="weather-display" id="weather-display">
+            <div class="current-weather">
+                <h2 class="city-name" id="city-name">Toshkent</h2>
+                <p class="date" id="current-date">Yanvar 1, 2023</p>
+                <div class="weather-icon" id="weather-icon">
+                    <i class="fas fa-sun"></i>
+                </div>
+                <div class="temperature" id="temperature">
+                    25<span class="temperature-unit">°C</span>
+                </div>
+                <div class="description" id="weather-description">Ochiq osmon</div>
+                
+                <div class="weather-details">
+                    <div class="detail">
+                        <i class="fas fa-temperature-high"></i>
+                        <div class="detail-label">His qilinadi</div>
+                        <div class="detail-value" id="feels-like">27°C</div>
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-tint"></i>
+                        <div class="detail-label">Namlik</div>
+                        <div class="detail-value" id="humidity">65%</div>
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-wind"></i>
+                        <div class="detail-label">Shamol</div>
+                        <div class="detail-value" id="wind-speed">5 m/s</div>
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <div class="detail-label">Bosim</div>
+                        <div class="detail-value" id="pressure">1013 hPa</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="forecast" id="forecast">
+                <div class="forecast-title">5 kunlik ob-havo bashorati</div>
+                <!-- Forecast days will be inserted here -->
+            </div>
+        </div>
+        
+        <footer>
+            <p>Ob-havo ma'lumotlari demo maqsadida tasodifiy generatsiya qilinadi</p>
+        </footer>
+    </div>
+
+    <script>
+        // Shaharlar ro'yxati va ularning ob-havo ma'lumotlari
+        const cities = {
+            'toshkent': { name: 'Toshkent', country: 'Oʻzbekiston', temp: 25, desc: 'Ochiq osmon' },
+            'samarqand': { name: 'Samarqand', country: 'Oʻzbekiston', temp: 28, desc: 'Quyoshli' },
+            'buxoro': { name: 'Buxoro', country: 'Oʻzbekiston', temp: 30, desc: 'Issiq' },
+            'andijon': { name: 'Andijon', country: 'Oʻzbekiston', temp: 22, desc: 'Bulutli' },
+            'london': { name: 'London', country: 'Buyuk Britaniya', temp: 15, desc: 'Yomgʻirli' },
+            'new york': { name: 'New York', country: 'AQSh', temp: 20, desc: 'Yogʻingarchilik' },
+            'tokyo': { name: 'Tokyo', country: 'Yaponiya', temp: 18, desc: 'Bulutli' },
+            'paris': { name: 'Paris', country: 'Fransiya', temp: 17, desc: 'Yengil yomgʻir' },
+            'moskva': { name: 'Moskva', country: 'Rossiya', temp: 10, desc: 'Sovuq' },
+            'dubai': { name: 'Dubai', country: 'BAA', temp: 35, desc: 'Juda issiq' }
+        };
+
+        // Ob-havo turlari va ularning ikonkalari
+        const weatherTypes = {
+            'Ochiq osmon': { icon: 'fa-sun', color: '#FFD700' },
+            'Quyoshli': { icon: 'fa-sun', color: '#FFA500' },
+            'Issiq': { icon: 'fa-temperature-high', color: '#FF4500' },
+            'Bulutli': { icon: 'fa-cloud', color: '#87CEEB' },
+            'Yomgʻirli': { icon: 'fa-cloud-rain', color: '#4682B4' },
+            'Yogʻingarchilik': { icon: 'fa-cloud-showers-heavy', color: '#1E90FF' },
+            'Yengil yomgʻir': { icon: 'fa-cloud-drizzle', color: '#6495ED' },
+            'Sovuq': { icon: 'fa-snowflake', color: '#ADD8E6' },
+            'Juda issiq': { icon: 'fa-fire', color: '#FF6347' }
+        };
+
+        // DOM elementlari
+        const cityInput = document.getElementById('city-input');
+        const searchBtn = document.getElementById('search-btn');
+        const weatherDisplay = document.getElementById('weather-display');
+        const errorMessage = document.getElementById('error-message');
+        
+        // Joriy ob-havo elementlari
+        const cityName = document.getElementById('city-name');
+        const currentDate = document.getElementById('current-date');
+        const weatherIcon = document.getElementById('weather-icon');
+        const temperature = document.getElementById('temperature');
+        const weatherDescription = document.getElementById('weather-description');
+        const feelsLike = document.getElementById('feels-like');
+        const humidity = document.getElementById('humidity');
+        const windSpeed = document.getElementById('wind-speed');
+        const pressure = document.getElementById('pressure');
+        const forecast = document.getElementById('forecast');
+        
+        // Sana formatlash
+        function formatDate() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            return now.toLocaleDateString('uz-UZ', options);
+        }
+        
+        // Tasodifiy son generatori
+        function getRandomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+        
+        // Shahar ob-havosini olish
+        function getCityWeather(cityName) {
+            const normalizedCity = cityName.toLowerCase().trim();
+            
+            if (cities[normalizedCity]) {
+                return cities[normalizedCity];
+            } else {
+                // Agar shahar ro'yxatda bo'lmasa, tasodifiy ob-havo yaratish
+                const weatherDescriptions = Object.keys(weatherTypes);
+                const randomDesc = weatherDescriptions[getRandomInt(0, weatherDescriptions.length - 1)];
+                
+                return {
+                    name: cityName.charAt(0).toUpperCase() + cityName.slice(1),
+                    country: 'Dunyo',
+                    temp: getRandomInt(-5, 35),
+                    desc: randomDesc
+                };
+            }
+        }
+        
+        // Ob-havo ma'lumotlarini generatsiya qilish
+        function generateWeatherData(cityData) {
+            const temp = cityData.temp;
+            const desc = cityData.desc;
+            
+            return {
+                temp: temp,
+                feelsLike: temp + getRandomInt(-2, 3),
+                humidity: getRandomInt(30, 90),
+                windSpeed: getRandomInt(1, 15),
+                pressure: getRandomInt(980, 1030),
+                desc: desc,
+                icon: weatherTypes[desc].icon,
+                color: weatherTypes[desc].color
+            };
+        }
+        
+        // Xatolarni ko'rsatish
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+            
+            // 5 soniyadan so'ng xatolik xabarini yashirish
+            setTimeout(() => {
+                errorMessage.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Joriy ob-havo ma'lumotlarini ko'rsatish
+        function displayCurrentWeather(cityData, weatherData) {
+            cityName.textContent = cityData.name + (cityData.country !== 'Dunyo' ? ', ' + cityData.country : '');
+            currentDate.textContent = formatDate();
+            temperature.innerHTML = `${weatherData.temp}<span class="temperature-unit">°C</span>`;
+            weatherDescription.textContent = weatherData.desc;
+            feelsLike.textContent = `${weatherData.feelsLike}°C`;
+            humidity.textContent = `${weatherData.humidity}%`;
+            windSpeed.textContent = `${weatherData.windSpeed} m/s`;
+            pressure.textContent = `${weatherData.pressure} hPa`;
+            
+            // Ob-havo ikonkasi
+            weatherIcon.innerHTML = `<i class="fas ${weatherData.icon}" style="color: ${weatherData.color}"></i>`;
+            weatherIcon.style.color = weatherData.color;
+        }
+        
+        // 5 kunlik ob-havo bashoratini ko'rsatish
+        function displayForecast(cityData) {
+            const forecastDays = [];
+            const today = new Date();
+            
+            // Har bir kun uchun ob-havo ma'lumotlarini generatsiya qilish
+            for (let i = 1; i <= 5; i++) {
+                const date = new Date(today);
+                date.setDate(today.getDate() + i);
+                
+                const dayName = date.toLocaleDateString('uz-UZ', { weekday: 'short' });
+                const dayNumber = date.getDate();
+                const month = date.toLocaleDateString('uz-UZ', { month: 'short' });
+                
+                const weatherDescriptions = Object.keys(weatherTypes);
+                const randomDesc = weatherDescriptions[getRandomInt(0, weatherDescriptions.length - 1)];
+                const randomTemp = cityData.temp + getRandomInt(-5, 5);
+                
+                forecastDays.push({
+                    date: `${dayName}, ${dayNumber} ${month}`,
+                    temp: randomTemp,
+                    desc: randomDesc,
+                    icon: weatherTypes[randomDesc].icon,
+                    color: weatherTypes[randomDesc].color
+                });
+            }
+            
+            // HTML yaratish
+            let forecastHTML = '<div class="forecast-title">5 kunlik ob-havo bashorati</div>';
+            
+            forecastDays.forEach(day => {
+                forecastHTML += `
+                    <div class="forecast-day">
+                        <div class="forecast-date">${day.date}</div>
+                        <div class="forecast-icon">
+                            <i class="fas ${day.icon}" style="color: ${day.color}"></i>
+                        </div>
+                        <div class="forecast-temp">${day.temp}°C</div>
+                        <div class="forecast-desc">${day.desc}</div>
+                    </div>
+                `;
+            });
+            
+            forecast.innerHTML = forecastHTML;
+        }
+        
+        // Ob-havo ma'lumotlarini yuklash
+        function fetchWeather(city) {
+            if (!city.trim()) {
+                showError('Iltimos, shahar nomini kiriting.');
+                return;
+            }
+            
+            const cityData = getCityWeather(city);
+            const weatherData = generateWeatherData(cityData);
+            
+            // Ma'lumotlarni ko'rsatish
+            displayCurrentWeather(cityData, weatherData);
+            displayForecast(cityData);
+            
+            // UI ni yangilash
+            weatherDisplay.style.display = 'block';
+            errorMessage.style.display = 'none';
+        }
+        
+        // Dasturni ishga tushirish
+        function initApp() {
+            // Tugma bosilganda
+            searchBtn.addEventListener('click', () => {
+                const city = cityInput.value;
+                fetchWeather(city);
+            });
+            
+            // Enter tugmasi bosilganda
+            cityInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    const city = cityInput.value;
+                    fetchWeather(city);
+                }
+            });
+            
+            // Dastur yuklanganda Toshkent ob-havosini ko'rsatish
+            fetchWeather('Toshkent');
+            
+            // Inputga fokus qilish
+            cityInput.focus();
+        }
+        
+        // Dasturni ishga tushirish
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
